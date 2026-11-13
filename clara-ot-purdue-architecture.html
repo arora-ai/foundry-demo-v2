@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Industrial CLARA · OT Integration & Purdue Model</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #080c14;
+      background-image: radial-gradient(#1a2640 1px, transparent 1px);
+      background-size: 28px 28px;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      padding: 36px 32px 48px;
+      color: #c8d6e5;
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #111e2e;
+    }
+    .header-left { display: flex; flex-direction: column; gap: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #060e1a; border: 1px solid #1a3d60; border-radius: 20px;
+      padding: 4px 13px; font-size: 0.68rem; font-weight: 600;
+      color: #4a90c8; letter-spacing: 0.08em; text-transform: uppercase; width: fit-content;
+    }
+    .badge::before { content: '●'; color: #2ecc71; font-size: 0.55rem; }
+    h1 { font-size: 1.55rem; font-weight: 700; color: #ffffff; letter-spacing: -0.025em; line-height: 1.2; }
+    h1 span { color: #3b9eff; }
+    .subtitle { font-size: 0.8rem; color: #3d5a78; font-weight: 400; letter-spacing: 0.025em; }
+
+    .tabs { display: flex; gap: 8px; margin-top: 14px; }
+    .tab {
+      background: #0a1828; color: #6a88a8; border: 1px solid #15273c;
+      border-radius: 7px; padding: 7px 16px; font-size: 0.74rem; font-weight: 500;
+      cursor: pointer; transition: all 0.15s; font-family: inherit;
+    }
+    .tab:hover { color: #cfe2f5; border-color: #2a4868; }
+    .tab.active { background: #0c2a50; border-color: #3b9eff; color: #7ec8ff; }
+
+    .section-title {
+      font-size: 1.0rem; font-weight: 600; color: #cfe2f5; margin: 6px 0 4px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 6px; background: #0c2a50;
+      border: 1px solid #1a4570; color: #7ec8ff; font-size: 0.78rem; font-weight: 700;
+    }
+    .section-desc { font-size: 0.78rem; color: #4a6a88; margin-bottom: 16px; max-width: 900px; line-height: 1.5; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .diagram-wrapper {
+      background: rgba(5, 10, 20, 0.85); border: 1px solid #0f1e30; border-radius: 16px;
+      padding: 30px 22px; overflow-x: auto;
+      box-shadow: 0 2px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+
+    .actions { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; background: #0a1828;
+      color: #a0bcd8; border: 1px solid #1a3050; border-radius: 8px; padding: 9px 20px;
+      cursor: pointer; font-size: 0.8rem; font-family: inherit; font-weight: 500;
+      transition: all 0.15s; letter-spacing: 0.01em;
+    }
+    .btn:hover { background: #142238; border-color: #3b9eff; color: #fff; }
+    .btn-primary { background: #0c2a50; border-color: #3b9eff; color: #7ec8ff; }
+    .btn-primary:hover { background: #174070; color: #fff; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 18px 2px 0; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.68rem; color: #4a6a88; white-space: nowrap; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+    .footer {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 30px;
+      padding-top: 16px; border-top: 1px solid #0a1520; font-size: 0.7rem; color: #1e3048;
+    }
+    .footer-stack { display: flex; gap: 8px; flex-wrap: wrap; }
+    .stack-tag {
+      background: #080e18; border: 1px solid #162030; border-radius: 4px; padding: 3px 9px;
+      color: #2a4a6a; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.04em;
+    }
+
+    @media print {
+      body { background: #fff; background-image: none; padding: 10px; }
+      .actions, .footer-stack, .tabs { display: none; }
+      .panel { display: block !important; page-break-after: always; }
+      .diagram-wrapper { border: 1px solid #ccc; box-shadow: none; background: #fff; }
+      .header { border-color: #ddd; }
+      h1 { color: #000; } h1 span { color: #0066cc; }
+      .subtitle, .legend-item, .footer, .section-desc { color: #555; }
+      .section-title { color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <div class="badge">Confidential &nbsp;·&nbsp; For Review Only</div>
+      <h1>Industrial <span>CLARA</span> &nbsp;·&nbsp; OT Integration &amp; Purdue Model</h1>
+      <div class="subtitle">Tata Agratas Battery Gigafactory &nbsp;·&nbsp; Foundry Local + LangGraph &nbsp;·&nbsp; Litmus Edge OT Data Fabric &nbsp;·&nbsp; On-Premise / Air-Gapped</div>
+      <div class="tabs">
+        <button class="tab active" onclick="showPanel(0, this)">① CLARA on the Purdue Model</button>
+        <button class="tab" onclick="showPanel(1, this)">② Agent ↔ OT Data Fabric</button>
+        <button class="tab" onclick="showPanel(2, this)">③ Runtime Journey</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ PANEL 1 · PURDUE MODEL ════════════════ -->
+  <div class="panel active" id="panel0">
+    <div class="section-title"><span class="num">1</span> Where Industrial CLARA Sits — ISA-95 / Purdue Reference Model</div>
+    <div class="section-desc">
+      CLARA runs at <b>Level 3 (Operations)</b> on an on-premise edge server — never in the cloud, never on the corporate IT network.
+      It reads a <b>normalised OT data fabric</b> served up by <b>Litmus Edge</b>, which collects and standardises signals from controllers and field devices below it.
+      A data diode in the IT/OT DMZ guarantees the plant stays operational and private even if the enterprise link is severed (air-gap severable).
+    </div>
+    <div class="diagram-wrapper">
+      <div class="mermaid" id="diagram0">
+flowchart TB
+    classDef cloud fill:#0a0a1c,stroke:#5c6bc0,stroke-width:1.5px,color:#8090d0,stroke-dasharray:6 4
+    classDef it fill:#081a30,stroke:#2196f3,stroke-width:2px,color:#82b8f0
+    classDef dmz fill:#1a1400,stroke:#fbc02d,stroke-width:2px,color:#e8c24d
+    classDef clara fill:#002820,stroke:#26a69a,stroke-width:3px,color:#70e0d0
+    classDef foundry fill:#1c0e00,stroke:#fb8c00,stroke-width:2.5px,color:#ffb84d
+    classDef ops fill:#0c1828,stroke:#4a90c8,stroke-width:2px,color:#8fc0e8
+    classDef litmus fill:#180800,stroke:#f4511e,stroke-width:2.5px,color:#ff9070
+    classDef ctrl fill:#10141c,stroke:#607d8b,stroke-width:2px,color:#90a8b8
+    classDef field fill:#0a0e08,stroke:#7cb342,stroke-width:2px,color:#a8d878
+
+    subgraph L5["  ☁️  LEVEL 4–5  ·  ENTERPRISE IT  /  CLOUD  ( outside the plant trust boundary )  "]
+        direction LR
+        ERP["🏢 ERP\nSAP S/4HANA"]:::it
+        PLM["📐 PLM\nTeamcenter"]:::it
+        CLOUD["☁️ Azure AI Foundry\nModel catalog · fine-tuning\n( optional · severable )"]:::cloud
+    end
+
+    subgraph DMZ["  🛡️  IT / OT  DMZ  ·  DATA DIODE  ·  ONE-WAY / BROKERED  "]
+        direction LR
+        DIODE["🔒 Firewall + Data Diode\nNo inbound path to OT"]:::dmz
+        HIST["🗄️ Plant Historian\nAVEVA PI / OSIsoft\nLong-term time-series"]:::dmz
+    end
+
+    subgraph L3["  ⚙️  LEVEL 3  ·  SITE OPERATIONS  ( Plant LAN — CLARA lives here )  "]
+        direction LR
+        CLARA["🤖 INDUSTRIAL CLARA\nLangGraph Multi-Agent\nFastAPI · On-Prem Server"]:::clara
+        FOUNDRY["⚡ Foundry Local\nEdge AI Runtime\nCPU · NPU · GPU"]:::foundry
+        LEM["🛰️ Litmus Edge Manager\nCentral DataOps Console\nDeploy · Govern · Monitor"]:::litmus
+        MES["🏭 MES\nSiemens Opcenter\nWork orders · genealogy"]:::ops
+        CMMS["🔧 CMMS\nIBM Maximo\nAsset & maintenance"]:::ops
+    end
+
+    subgraph L2["  🖥️  LEVEL 2  ·  SUPERVISORY CONTROL  ( Area / Line )  "]
+        direction LR
+        LITMUS["🟧 Litmus Edge Node\nProtocol Normalisation\n250+ drivers · edge analytics\nUnified Namespace (MQTT)"]:::litmus
+        SCADA["📟 SCADA / HMI\nProcess visualisation"]:::ctrl
+    end
+
+    subgraph L1["  🔌  LEVEL 1  ·  BASIC CONTROL  "]
+        direction LR
+        PLC["⚙️ PLCs / DCS\nSiemens S7 · Rockwell\nOPC-UA · EtherNet/IP"]:::ctrl
+        BMS["🔋 BMS Controllers\nFormation · Cell test"]:::ctrl
+    end
+
+    subgraph L0["  🏭  LEVEL 0  ·  PHYSICAL PROCESS  ( Battery Gigafactory )  "]
+        direction LR
+        DRY["💨 Dry Rooms\nDew-point sensors"]:::field
+        DOSE["🧪 Electrolyte Dosing\nFlow · level"]:::field
+        FORM["⚡ Formation & Aging\nCharge/discharge curves"]:::field
+        EOL["✅ End-of-Line Test\nPass/fail · traceability"]:::field
+    end
+
+    %% upward data flow
+    DRY & DOSE & FORM & EOL --> PLC & BMS
+    PLC & BMS --> LITMUS
+    SCADA --- LITMUS
+    LITMUS -->|"normalised tags\nUNS / REST / MQTT"| LEM
+    LEM -->|"asset context\n+ live process data"| CLARA
+    CLARA <-->|"work orders\nbatch genealogy"| MES
+    CLARA <-->|"asset history"| CMMS
+    CLARA <-->|"LLM inference"| FOUNDRY
+    LITMUS -.->|"buffered upload"| HIST
+    HIST --- DIODE
+    DIODE -. "optional · one-way" .- ERP & PLM
+    CLOUD -. "optional model sync\n( air-gap severable )" .-> DIODE
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#002820;border:1.5px solid #26a69a"></div>Industrial CLARA (L3)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1c0e00;border:1.5px solid #fb8c00"></div>Foundry Local</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#180800;border:1.5px solid #f4511e"></div>Litmus Edge (OT fabric)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#0c1828;border:1.5px solid #4a90c8"></div>Operations systems (MES/CMMS)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#10141c;border:1.5px solid #607d8b"></div>Control (SCADA/PLC)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#0a0e08;border:1.5px solid #7cb342"></div>Field / Process (L0)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1a1400;border:1.5px solid #fbc02d"></div>IT/OT DMZ</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#0a0a1c;border:1.5px solid #5c6bc0;border-style:dashed"></div>Optional / Cloud</div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="downloadSVG('diagram0','clara-purdue-model')">⬇ Download SVG</button>
+      <button class="btn" onclick="downloadPNG('diagram0','clara-purdue-model')">⬇ Download PNG (3×)</button>
+      <button class="btn" onclick="window.print()">🖨 Save as PDF</button>
+    </div>
+  </div>
+
+  <!-- ════════════════ PANEL 2 · AGENT ↔ OT DATA FABRIC ════════════════ -->
+  <div class="panel" id="panel1">
+    <div class="section-title"><span class="num">2</span> Multi-Agent ↔ OT Data Fabric — Who Consumes What, From Where</div>
+    <div class="section-desc">
+      CLARA is a <b>multi-agent</b> system: each agent owns a focused task and a small set of <b>tools</b>. The tools are the integration surface —
+      every OT/IT call is funnelled through the <b>Litmus Edge data fabric</b> as the single, governed point of contact (one integration, not 50 PLC drivers).
+      New agents (Quality, Maintenance, Energy, Safety) plug in as additional tool-holders with <b>no router rewrite</b>.
+    </div>
+    <div class="diagram-wrapper">
+      <div class="mermaid" id="diagram1">
+flowchart LR
+    classDef router fill:#1a0a30,stroke:#e040fb,stroke-width:3px,color:#f080e0
+    classDef agent fill:#002820,stroke:#26a69a,stroke-width:2px,color:#70c8c0
+    classDef future fill:#0a0a1c,stroke:#5c6bc0,stroke-width:1.5px,color:#8090d0,stroke-dasharray:6 4
+    classDef tool fill:#061408,stroke:#43a047,stroke-width:2px,color:#80c880
+    classDef litmus fill:#180800,stroke:#f4511e,stroke-width:2.5px,color:#ff9070
+    classDef src fill:#0c1828,stroke:#4a90c8,stroke-width:2px,color:#8fc0e8
+    classDef kb fill:#081630,stroke:#1e88e5,stroke-width:2px,color:#60a8e8
+
+    ROUTER{{"🧭 LangGraph Router\nIntent → Agent"}}:::router
+
+    subgraph AGENTS["  🤖  AGENT POOL  ·  each owns its tools  "]
+        direction TB
+        FLOOR["🏭 Floor / Process Agent"]:::agent
+        SOP["📄 SOP / Compliance Agent"]:::agent
+        HAND["📋 Shift Handover Agent"]:::agent
+        GEN["💬 General Agent"]:::agent
+        QUAL["🔬 Quality Agent  ( roadmap )"]:::future
+        MAINT["🔧 Maintenance Agent  ( roadmap )"]:::future
+        ENERGY["⚡ Energy Agent  ( roadmap )"]:::future
+    end
+
+    subgraph TOOLS["  🛠️  AGENT TOOLS  ·  MCP / function-calling  "]
+        direction TB
+        T_TELE["get_telemetry()\nget_asset_status()"]:::tool
+        T_CTRL["stop_machine()\nack_alarm()"]:::tool
+        T_SOP["search_sop()\nget_asset_history()"]:::tool
+        T_SHIFT["get_shift_events()\nget_production_kpis()"]:::tool
+        T_QUAL["get_lims_result()\nget_spc_chart()"]:::tool
+        T_MAINT["get_work_orders()\nget_condition_data()"]:::tool
+        T_ENERGY["get_power_meter()\nget_load_profile()"]:::tool
+    end
+
+    subgraph FABRIC["  🟧  LITMUS EDGE  ·  UNIFIED OT DATA FABRIC  "]
+        direction TB
+        UNS["Unified Namespace\nnormalised tags · MQTT/REST"]:::litmus
+        KGRAPH[("Asset Topology / KG\ncell & line genealogy\ncascade dependencies")]:::litmus
+    end
+
+    subgraph KB["  📚  KNOWLEDGE BASE ( on-disk )  "]
+        direction TB
+        FAISS[("FAISS Vector Store\nSOPs · specs · safety")]:::kb
+    end
+
+    subgraph SOURCES["  🗄️  SYSTEMS OF RECORD  ( via Litmus connectors )  "]
+        direction TB
+        SCADA2["SCADA / DCS / PLC\nlive process tags"]:::src
+        MES2["MES — Opcenter\nwork orders · genealogy"]:::src
+        CMMS2["CMMS — Maximo\nasset & maintenance"]:::src
+        LIMS2["LIMS\nlab quality results"]:::src
+        EMS2["EMS / Power meters\nenergy & load"]:::src
+        HIST2["Historian — AVEVA PI\nshift-length trends"]:::src
+    end
+
+    ROUTER --> FLOOR & SOP & HAND & GEN
+    ROUTER -.-> QUAL & MAINT & ENERGY
+
+    FLOOR --> T_TELE & T_CTRL
+    SOP --> T_SOP
+    HAND --> T_SHIFT
+    QUAL --> T_QUAL
+    MAINT --> T_MAINT
+    ENERGY --> T_ENERGY
+
+    T_TELE & T_CTRL --> UNS
+    T_SHIFT --> UNS
+    T_QUAL --> UNS
+    T_MAINT --> UNS
+    T_ENERGY --> UNS
+    T_SOP -->|"semantic search"| FAISS
+    T_SOP -->|"asset lineage"| KGRAPH
+    T_TELE -->|"what's downstream?"| KGRAPH
+
+    UNS --> SCADA2 & MES2 & LIMS2 & EMS2
+    UNS --> HIST2
+    KGRAPH -.-> CMMS2 & MES2
+    T_SHIFT -.-> MES2 & HIST2
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#1a0a30;border:1.5px solid #e040fb"></div>Router</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#002820;border:1.5px solid #26a69a"></div>Active agents</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#0a0a1c;border:1.5px solid #5c6bc0;border-style:dashed"></div>Roadmap agents</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#061408;border:1.5px solid #43a047"></div>Agent tools (MCP)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#180800;border:1.5px solid #f4511e"></div>Litmus Edge fabric</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#081630;border:1.5px solid #1e88e5"></div>Knowledge base</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#0c1828;border:1.5px solid #4a90c8"></div>Systems of record</div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="downloadSVG('diagram1','clara-agent-ot-fabric')">⬇ Download SVG</button>
+      <button class="btn" onclick="downloadPNG('diagram1','clara-agent-ot-fabric')">⬇ Download PNG (3×)</button>
+      <button class="btn" onclick="window.print()">🖨 Save as PDF</button>
+    </div>
+  </div>
+
+  <!-- ════════════════ PANEL 3 · RUNTIME JOURNEY ════════════════ -->
+  <div class="panel" id="panel2">
+    <div class="section-title"><span class="num">3</span> Runtime Journey — A Real Plant Event, End to End</div>
+    <div class="section-desc">
+      Scenario: a <b>dry-room dew-point excursion</b> on the formation line. This sequence shows how the router fans the query out to two agents,
+      how each agent pulls live context from <b>Litmus Edge</b> (telemetry + cascade graph) and the <b>SOP knowledge base</b>, and how
+      <b>Foundry Local</b> grounds the answer — all without a single packet leaving the plant.
+    </div>
+    <div class="diagram-wrapper">
+      <div class="mermaid" id="diagram2">
+sequenceDiagram
+    autonumber
+    actor OP as 👷 Operator
+    participant UI as 🖥️ CLARA UI
+    participant API as ⚙️ FastAPI
+    participant R as 🧭 LangGraph Router
+    participant FA as 🏭 Floor Agent
+    participant SA as 📄 SOP Agent
+    participant LIT as 🟧 Litmus Edge
+    participant KG as 🕸️ Asset KG
+    participant VDB as 📚 FAISS
+    participant FL as ⚡ Foundry Local
+
+    OP->>UI: "Dry Room 2 dew-point is climbing on the formation line — what do I do?"
+    UI->>API: POST /api/chat
+    API->>R: classify intent
+    Note over R: process + procedure →<br/>fan out to two agents
+    R->>FA: get live state
+    R->>SA: get the SOP
+
+    par Floor Agent — live OT context
+        FA->>LIT: get_telemetry("DRYROOM-2.dewpoint")
+        LIT-->>FA: -38 °C ▲ (limit -40 °C) · breached
+        FA->>KG: what is downstream of Dry Room 2?
+        KG-->>FA: Formation banks F-12…F-18 at risk
+    and SOP Agent — grounded procedure
+        SA->>VDB: search_sop("dry room dew-point excursion")
+        VDB-->>SA: SOP-DR-014 · §3 containment steps
+    end
+
+    FA->>FL: summarise impact (telemetry + cascade)
+    SA->>FL: extract the exact procedure steps
+    FL-->>FA: impact summary
+    FL-->>SA: step-by-step actions
+    API-->>UI: unified answer + SOP citation + affected assets
+    UI-->>OP: "Dew-point -38 °C, above -40 °C limit. Per SOP-DR-014 §3: 1) hold formation feed,<br/>2) verify desiccant dryer, 3) escalate to shift lead. Banks F-12–F-18 impacted."
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="downloadSVG('diagram2','clara-runtime-journey')">⬇ Download SVG</button>
+      <button class="btn" onclick="downloadPNG('diagram2','clara-runtime-journey')">⬇ Download PNG (3×)</button>
+      <button class="btn" onclick="window.print()">🖨 Save as PDF</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Industrial CLARA v1.0 &nbsp;·&nbsp; OT Integration Reference &nbsp;·&nbsp; June 2026</span>
+    <div class="footer-stack">
+      <span class="stack-tag">Foundry Local</span>
+      <span class="stack-tag">LangGraph</span>
+      <span class="stack-tag">Litmus Edge</span>
+      <span class="stack-tag">OPC-UA / UNS</span>
+      <span class="stack-tag">MCP</span>
+      <span class="stack-tag">Purdue / ISA-95</span>
+    </div>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      flowchart: { curve: 'basis', padding: 20, nodeSpacing: 50, rankSpacing: 60 },
+      sequence: { actorMargin: 60, boxMargin: 10, mirrorActors: false, useMaxWidth: true },
+      themeVariables: {
+        background: '#05080f',
+        mainBkg: '#0a1020',
+        nodeBorder: '#182840',
+        clusterBkg: '#040810',
+        clusterBorder: '#0f2030',
+        titleColor: '#7ec8ff',
+        edgeLabelBackground: '#080e1a',
+        lineColor: '#203850',
+        fontSize: '13px',
+        fontFamily: 'Inter, Segoe UI, sans-serif',
+        actorBkg: '#0c2a50',
+        actorBorder: '#3b9eff',
+        actorTextColor: '#cfe2f5',
+        signalColor: '#4a6a88',
+        signalTextColor: '#a0bcd8',
+        labelBoxBkg: '#0c1828',
+        labelBoxBorderColor: '#26a69a',
+        noteBkgColor: '#1a0a30',
+        noteBorderColor: '#e040fb',
+        noteTextColor: '#f0c8f0'
+      }
+    });
+
+    function showPanel(i, btn) {
+      document.querySelectorAll('.panel').forEach((p, idx) => p.classList.toggle('active', idx === i));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function downloadSVG(id, name) {
+      const svg = document.querySelector('#' + id + ' svg');
+      if (!svg) return alert('Diagram still rendering — try again in a moment.');
+      const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name + '.svg';
+      a.click();
+    }
+
+    function downloadPNG(id, name) {
+      const svg = document.querySelector('#' + id + ' svg');
+      if (!svg) return alert('Diagram still rendering — try again in a moment.');
+      const scale = 3;
+      const rect = svg.getBoundingClientRect();
+      const canvas = document.createElement('canvas');
+      canvas.width = rect.width * scale;
+      canvas.height = rect.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+      const data = new XMLSerializer().serializeToString(svg);
+      const img = new Image();
+      img.onload = () => {
+        ctx.fillStyle = '#080c14';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = name + '.png';
+        a.click();
+      };
+      img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(data)));
+    }
+  </script>
+</body>
+</html>

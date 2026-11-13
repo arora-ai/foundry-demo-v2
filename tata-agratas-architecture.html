@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tata Agratas – Industrial CLARA Architecture</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #080c14;
+      background-image: radial-gradient(#1a2640 1px, transparent 1px);
+      background-size: 28px 28px;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      padding: 36px 32px 48px;
+      color: #c8d6e5;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #111e2e;
+    }
+    .header-left { display: flex; flex-direction: column; gap: 8px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #060e1a;
+      border: 1px solid #1a3d60;
+      border-radius: 20px;
+      padding: 4px 13px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #4a90c8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .badge::before { content: '●'; color: #2ecc71; font-size: 0.55rem; }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    h1 span { color: #3b9eff; }
+    .subtitle {
+      font-size: 0.8rem;
+      color: #3d5a78;
+      font-weight: 400;
+      letter-spacing: 0.025em;
+    }
+
+    /* ── Legend ── */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      justify-content: flex-end;
+      max-width: 520px;
+      margin-top: 4px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      color: #4a6a88;
+      white-space: nowrap;
+    }
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ── Diagram ── */
+    .diagram-wrapper {
+      background: rgba(5, 10, 20, 0.85);
+      border: 1px solid #0f1e30;
+      border-radius: 16px;
+      padding: 36px 24px;
+      overflow-x: auto;
+      box-shadow: 0 2px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+
+    /* ── Actions ── */
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #0a1828;
+      color: #a0bcd8;
+      border: 1px solid #1a3050;
+      border-radius: 8px;
+      padding: 9px 20px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: inherit;
+      font-weight: 500;
+      transition: all 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .btn:hover { background: #142238; border-color: #3b9eff; color: #fff; }
+    .btn-primary { background: #0c2a50; border-color: #3b9eff; color: #7ec8ff; }
+    .btn-primary:hover { background: #174070; color: #fff; }
+
+    /* ── Footer ── */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid #0a1520;
+      font-size: 0.7rem;
+      color: #1e3048;
+    }
+    .footer-stack { display: flex; gap: 8px; flex-wrap: wrap; }
+    .stack-tag {
+      background: #080e18;
+      border: 1px solid #162030;
+      border-radius: 4px;
+      padding: 3px 9px;
+      color: #2a4a6a;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    @media print {
+      body { background: #fff; background-image: none; padding: 10px; }
+      .actions, .footer-stack { display: none; }
+      .diagram-wrapper { border: 1px solid #ccc; box-shadow: none; background: #fff; }
+      .header { border-color: #ddd; }
+      h1 { color: #000; } h1 span { color: #0066cc; }
+      .subtitle, .legend-item, .footer { color: #555; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <div class="badge">Confidential &nbsp;·&nbsp; For Review Only</div>
+      <h1>Industrial <span>CLARA</span> &nbsp;·&nbsp; Edge-First Agentic AI</h1>
+      <div class="subtitle">Tata Agratas Battery Manufacturing &nbsp;·&nbsp; Foundry Local + LangGraph + Litmus Edge &nbsp;·&nbsp; On-Premise / Air-Gapped</div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#081828;border:1.5px solid #3b9eff"></div>UI / Access Layer</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#120820;border:1.5px solid #9c27b0"></div>Backend / API</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#002820;border:1.5px solid #26a69a"></div>Agents</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#0a0a1c;border:1.5px solid #5c6bc0;border-style:dashed"></div>Future / Extensible</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#081630;border:1.5px solid #2196f3"></div>Knowledge Base</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#061408;border:1.5px solid #4caf50"></div>MCP Layer</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1c0e00;border:1.5px solid #ff9800"></div>Foundry Local</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#180800;border:1.5px solid #f4511e"></div>OT / Litmus Edge</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#08090c;border:1.5px solid #455a64"></div>Edge Hardware</div>
+    </div>
+  </div>
+
+  <div class="diagram-wrapper">
+    <div class="mermaid" id="diagram">
+flowchart TB
+    classDef personStyle fill:#071828,stroke:#3b9eff,stroke-width:2.5px,color:#90c8ff
+    classDef uiStyle fill:#081a30,stroke:#2196f3,stroke-width:2px,color:#82b8f0
+    classDef apiStyle fill:#120820,stroke:#9c27b0,stroke-width:2px,color:#cc80f0
+    classDef routerStyle fill:#1a0a30,stroke:#e040fb,stroke-width:3px,color:#f080e0
+    classDef agentStyle fill:#002820,stroke:#26a69a,stroke-width:2px,color:#70c8c0
+    classDef futureStyle fill:#0a0a1c,stroke:#5c6bc0,stroke-width:1.5px,color:#8090d0,stroke-dasharray:6 4
+    classDef ragStyle fill:#081630,stroke:#1e88e5,stroke-width:2px,color:#60a8e8
+    classDef mcpStyle fill:#061408,stroke:#43a047,stroke-width:2px,color:#80c880
+    classDef foundryStyle fill:#1c0e00,stroke:#fb8c00,stroke-width:2.5px,color:#ffb84d
+    classDef epStyle fill:#140a00,stroke:#ef6c00,stroke-width:2px,color:#ffa040
+    classDef otStyle fill:#180800,stroke:#f4511e,stroke-width:2px,color:#ff8060
+    classDef wipStyle fill:#140600,stroke:#e53935,stroke-width:1.5px,color:#ff7060,stroke-dasharray:5 4
+    classDef hwStyle fill:#08090c,stroke:#455a64,stroke-width:2px,color:#7890a0
+
+    PERSONAS(["👷 Plant Operators  ·  🔧 Maintenance Technicians  ·  📋 Shift Managers\n― Tata Agratas Battery Manufacturing ―"]):::personStyle
+
+    subgraph UI_LAYER["  📱  PLANT UI LAYER  ·  Local Network Only  ·  Zero Internet Dependency  "]
+        direction LR
+        KIOSK["🖥️ Floor Kiosks\nFixed Terminals"]:::uiStyle
+        LAPTOP["💻 Engineering\nWorkstations"]:::uiStyle
+        HANDHELD["📱 Handheld & Rugged\nTablets · PDAs"]:::uiStyle
+        UI_NOTE["⚙️ Web App or Thick Client\nArchitecture Decision Pending"]:::uiStyle
+    end
+
+    subgraph BACKEND["  ⚙️  INDUSTRIAL CLARA BACKEND  ·  FastAPI  ·  On-Premise Server  "]
+        direction TB
+        API["REST API + WebSocket\n/api/chat  ·  /api/handover  ·  /health"]:::apiStyle
+        ROUTER{{"LangGraph Router\nIntent Classification\n& Agent Dispatch"}}:::routerStyle
+
+        subgraph AGENTS["  🤖  AGENT POOL  "]
+            direction LR
+            SOP_A["📄 SOP Agent\nRAG · FAISS\nProcedures & Compliance"]:::agentStyle
+            FLOOR_A["🏭 Floor Agent\nOT Data · Asset Status\nProcess Intelligence"]:::agentStyle
+            HANDOVER_A["📋 Handover Agent\nShift Summaries\nAI Reporting"]:::agentStyle
+            GENERAL_A["💬 General Agent\nConversational Q&A\n& Analysis"]:::agentStyle
+            FUTURE["➕ Extensibility\n─────────────\nQuality Agent\nMaintenance Agent\nSafety / HSE Agent\nEnergy Agent  · · ·\nPlug in — no router\ncode changes"]:::futureStyle
+        end
+
+        subgraph KB["  📚  KNOWLEDGE BASE  "]
+            direction LR
+            DOCS["SOP · Compliance · Specs\nPDF · TXT · MD"]:::ragStyle
+            EMBEDDER["Sentence Transformers\nEmbedding Model\nOffline / Cached"]:::ragStyle
+            FAISS_DB[("FAISS\nVector Store\nOn Disk")]:::ragStyle
+        end
+    end
+
+    subgraph MCP_LAYER["  🔌  MCP INTEGRATION LAYER  ·  Model Context Protocol  ·  Bidirectional Agent ↔ Tool Connectivity  "]
+        direction LR
+        MCP_SERVER["MCP Server\n· Local ·"]:::mcpStyle
+        MACHINES["⚙️ Plant Machines\nCNC · Assembly · BMS\nMCP Tools"]:::mcpStyle
+        OPS_TOOLS["🛠️ Operator Systems\nMES · CMMS · ERP\nMCP Connectors"]:::mcpStyle
+        CUSTOM_TOOLS["🔧 Custom Tools\nCalculators · Validators\nMCP Functions"]:::mcpStyle
+    end
+
+    subgraph FOUNDRY["  ⚡  FOUNDRY LOCAL  ·  Edge AI Runtime  ·  OpenAI-Compatible API  "]
+        direction TB
+        OAI_API["OpenAI-Compatible Endpoint\n/v1/chat/completions  ·  /v1/models\nTool Calling · Streaming"]:::foundryStyle
+
+        subgraph EPS["  Hardware Execution Providers  ·  Auto-Selected at Runtime  "]
+            direction LR
+            CPU_EP["🖥️ CPU EP\nLight tasks\nTool calling"]:::epStyle
+            NPU_EP["🧠 NPU EP\nComplex reasoning\nLow latency"]:::epStyle
+            GPU_EP["🎮 GPU EP\nOptional\nacceleration"]:::epStyle
+        end
+    end
+
+    subgraph OT_LAYER["  🏭  OT DATA LAYER  ·  Foundational Building Block for All Data Operations  "]
+        direction LR
+
+        subgraph LITMUS["  Litmus Edge  ·  Industrial Data Platform  "]
+            direction TB
+            KG[("🕸️ Knowledge Graph\nAsset Topology\nProcess Relationships\nBattery Cell Lineage")]:::otStyle
+            DD[("📖 Data Dictionary\nTag Definitions\nProcess Variables\nUnits & Metadata")]:::otStyle
+            LITMUS_API["Programmatic Query API\nAsset Context · Time-Series\nAccessible by All Agents"]:::otStyle
+        end
+
+        subgraph OT_NET["  ⚠️  OT Network Integration  ·  Work In Progress  "]
+            direction LR
+            SCADA_SRC["SCADA / DCS\nProcess Control"]:::wipStyle
+            PLC["PLCs / RTUs\nField Devices"]:::wipStyle
+            BMS_OT["BMS\nBattery Management"]:::wipStyle
+        end
+    end
+
+    subgraph HW["  🖥️  EDGE HARDWARE  ·  On-Premise  ·  Air-Gapped / Private Plant Network  "]
+        direction LR
+        PROC["Intel / AMD / Qualcomm\nCPU + NPU + GPU"]:::hwStyle
+        STORAGE["Local Storage\nModel Cache · Vector Index"]:::hwStyle
+    end
+
+    PERSONAS --> KIOSK & LAPTOP & HANDHELD
+    KIOSK & LAPTOP & HANDHELD --> API
+    API --> ROUTER
+    ROUTER --> SOP_A & FLOOR_A & HANDOVER_A & GENERAL_A
+    ROUTER -. "register new agents\nno router changes" .-> FUTURE
+
+    DOCS --> EMBEDDER --> FAISS_DB
+    SOP_A <-->|"Semantic Search"| FAISS_DB
+
+    SOP_A & FLOOR_A & HANDOVER_A & GENERAL_A & FUTURE -->|"LLM Inference\n· OpenAI SDK ·"| OAI_API
+    OAI_API --> CPU_EP & NPU_EP & GPU_EP
+    CPU_EP & NPU_EP & GPU_EP --> PROC
+    STORAGE -->|"Models loaded\nat runtime"| OAI_API
+
+    ROUTER <-->|"MCP Protocol\nBidirectional"| MCP_SERVER
+    MCP_SERVER <--> MACHINES & OPS_TOOLS & CUSTOM_TOOLS
+
+    FLOOR_A <-->|"Asset Context\nProcess Data"| LITMUS_API
+    LITMUS_API <--> KG & DD
+    OT_NET -. "Live OT Feed\n⚠️ WIP" .-> LITMUS_API
+    SCADA_SRC & PLC & BMS_OT --> OT_NET
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="downloadSVG()">⬇ Download SVG</button>
+    <button class="btn" onclick="downloadPNG()">⬇ Download PNG (3×)</button>
+    <button class="btn" onclick="window.print()">🖨 Save as PDF</button>
+  </div>
+
+  <div class="footer">
+    <span>Industrial CLARA v1.0 &nbsp;·&nbsp; Architecture Reference &nbsp;·&nbsp; June 2026</span>
+    <div class="footer-stack">
+      <span class="stack-tag">Foundry Local</span>
+      <span class="stack-tag">LangGraph</span>
+      <span class="stack-tag">FastAPI</span>
+      <span class="stack-tag">FAISS RAG</span>
+      <span class="stack-tag">MCP</span>
+      <span class="stack-tag">Litmus Edge</span>
+    </div>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      flowchart: { curve: 'basis', padding: 22, nodeSpacing: 55, rankSpacing: 65 },
+      themeVariables: {
+        background: '#05080f',
+        mainBkg: '#0a1020',
+        nodeBorder: '#182840',
+        clusterBkg: '#040810',
+        clusterBorder: '#0f2030',
+        titleColor: '#7ec8ff',
+        edgeLabelBackground: '#080e1a',
+        lineColor: '#203850',
+        fontSize: '13px',
+        fontFamily: 'Inter, Segoe UI, sans-serif'
+      }
+    });
+
+    function downloadSVG() {
+      const svg = document.querySelector('#diagram svg');
+      if (!svg) return alert('Diagram still rendering — try again in a moment.');
+      const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tata-agratas-clara-architecture.svg';
+      a.click();
+    }
+
+    function downloadPNG() {
+      const svg = document.querySelector('#diagram svg');
+      if (!svg) return alert('Diagram still rendering — try again in a moment.');
+      const scale = 3;
+      const rect = svg.getBoundingClientRect();
+      const canvas = document.createElement('canvas');
+      canvas.width = rect.width * scale;
+      canvas.height = rect.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+      const data = new XMLSerializer().serializeToString(svg);
+      const img = new Image();
+      img.onload = () => {
+        ctx.fillStyle = '#080c14';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'tata-agratas-clara-architecture.png';
+        a.click();
+      };
+      img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(data)));
+    }
+  </script>
+</body>
+</html>

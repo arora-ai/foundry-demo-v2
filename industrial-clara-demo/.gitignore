@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build outputs
+dist/
+build/
+coverage/
+output/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# FAISS index (auto-generated on first run)
+backend/knowledge_base/faiss_index/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test artifacts
+.playwright-cli/
+playwright-report/
+test-results/
+
+# Misc
+*.tgz

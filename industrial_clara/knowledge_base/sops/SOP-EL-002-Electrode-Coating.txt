@@ -1,0 +1,77 @@
+SOP-EL-002: Electrode Coating Process
+Version: 2.8 | Effective: 2026-02-01 | Area: Electrode – Coating
+Classification: STANDARD OPERATING PROCEDURE
+Approved by: Process Engineering Lead
+
+1. PURPOSE
+Defines the procedure for coating electrode slurry onto current collector foils (aluminium for cathode, copper for anode) using slot-die coating equipment.
+
+2. SCOPE
+Applies to Coating Line Operators and Shift Supervisors in the Coating zone of Electrode Building.
+
+3. REQUIRED PPE
+- Anti-static ESD smock and gloves
+- Safety goggles
+- Heat-resistant gloves (when handling hot-zone components)
+- Steel-toe ESD boots
+
+4. PRE-START CHECKS
+Step 1: Verify slot-die head (C-201 or C-202) is clean. Inspect for dried slurry residue.
+Step 2: Confirm foil roll is loaded on unwinder. Check foil type matches recipe:
+  - Cathode: Aluminium foil, 12μm ± 0.5μm
+  - Anode: Copper foil, 8μm ± 0.3μm
+Step 3: Verify slurry holding tank level is above 40%. If below, request batch from Mixing.
+Step 4: Set coating parameters on HMI per recipe:
+  - Line speed: 5–15 m/min (recipe dependent)
+  - Coating gap: per recipe (typically 150–300μm wet)
+  - Slurry flow rate: calculated from gap × speed × width
+Step 5: Verify drying oven temperatures:
+  - Zone 1: 80°C (initial drying)
+  - Zone 2: 100°C (main drying)
+  - Zone 3: 120°C (final drying)
+  - ⚠️ Allow 30 min oven warm-up before threading foil.
+Step 6: Check edge trim vacuum system is operational.
+
+5. COATING PROCEDURE
+Step 1: Thread foil through slot-die, drying oven, and rewinder at crawling speed (0.5 m/min).
+Step 2: Open slurry valve. Verify even curtain flow from slot-die — no streaks, drips, or bubbles.
+Step 3: Ramp line speed to recipe setpoint over 2 minutes.
+Step 4: After 50m of coated foil, take first thickness measurement using inline beta gauge:
+  - Cathode target: 80–120 μm dry coating (both sides combined)
+  - Anode target: 60–90 μm dry coating
+  - If out of spec: Adjust coating gap ±5μm and re-measure after 20m.
+Step 5: Monitor HMI dashboard continuously for:
+  - Web tension (target 8–15 N, deviation alarm at ±3N)
+  - Coating weight (g/m², inline measurement)
+  - Oven temperature deviations (±2°C tolerance)
+Step 6: Take manual sample every 200m for QC lab:
+  - Cut 100mm × 100mm sample from each edge and centre
+  - Label with batch ID, time, position
+  - Send to QC for adhesion and porosity testing
+
+6. COATING DEFECT RESPONSE
+- Streaks in coating → Check slot-die for blockage. Clean with NMP wipe. If persistent, stop line and flush die.
+- Pinholes or bubbles → Check slurry for air entrainment. Reduce flow rate by 5%. Degas slurry if needed.
+- Foil wrinkle → Reduce web tension by 1N. Check unwinder alignment.
+- Edge curl → Check drying oven balance. Reduce Zone 1 temperature by 5°C.
+- Thickness drift > ±5μm → Adjust coating gap. If unstable, check slurry viscosity (may have changed).
+
+7. LINE CHANGEOVER
+Step 1: Drain remaining slurry back to holding tank.
+Step 2: Flush slot-die with 2L NMP (cathode) or DI water (anode).
+Step 3: Thread cleaning foil through oven to capture residual coating.
+Step 4: Update MES with end-of-run data.
+Step 5: Load new recipe on HMI. Verify all parameters before restart.
+  - ⚠️ Changeover must be approved by Shift Supervisor before restarting.
+
+8. SHIFT HANDOVER REQUIREMENTS
+- Record metres coated and quality yield % on shift report.
+- Note any active alarms or parameter adjustments.
+- Confirm slurry holding tank level for next shift.
+- Flag any pending QC results.
+
+9. REFERENCES
+- SOP-EL-001: Electrode Mixing Process
+- SOP-EL-003: Calendaring Process
+- SOP-QA-003: In-Process Quality Checks
+- SOP-MT-002: Slot-Die Maintenance Schedule

@@ -1,0 +1,43 @@
+import os
+import base64
+from openai import OpenAI
+
+# Foundry Local endpoint - use port from 'foundry service status'
+endpoint = os.getenv("ENDPOINT_URL", "http://127.0.0.1:51280/v1")
+deployment = os.getenv("DEPLOYMENT_NAME", "qwen2.5-0.5b-instruct-generic-cpu:4")
+
+# Initialize OpenAI client for Foundry Local (no API key needed)
+client = OpenAI(
+    base_url=endpoint,
+    api_key="not-needed"  # Foundry Local doesn't require an API key
+)
+
+# IMAGE_PATH = "YOUR_IMAGE_PATH"
+# encoded_image = base64.b64encode(open(IMAGE_PATH, 'rb').read()).decode('ascii')
+
+# Prepare the chat prompt
+chat_prompt = [
+    {
+        "role": "system",
+        "content": "You are a helpful assistant which can answer any question and just about anything."
+    },
+    {
+        "role": "user",
+        "content": "Hello! What can you help me with?"
+    }
+]
+
+# Include speech result if speech is enabled
+messages = chat_prompt
+
+# Generate the completion
+completion = client.chat.completions.create(
+    model=deployment,
+    messages=messages,
+    max_completion_tokens=13107,
+    stop=None,
+    stream=False
+)
+
+print(completion.to_json())
+    

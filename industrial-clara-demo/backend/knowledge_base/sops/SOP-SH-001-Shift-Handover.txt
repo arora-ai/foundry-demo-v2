@@ -1,0 +1,89 @@
+SOP-SH-001: Shift Handover Procedure
+Version: 2.0 | Effective: 2026-01-01 | Area: ALL – Operations
+Classification: STANDARD OPERATING PROCEDURE
+Approved by: Operations Director
+
+1. PURPOSE
+Defines the standardised shift handover process to ensure continuity of operations, safety awareness, and knowledge transfer between outgoing and incoming shift crews.
+
+2. SCOPE
+Mandatory for all Shift Supervisors and Line Supervisors. Recommended for all Machine Operators.
+
+3. HANDOVER TIMING
+- Morning → Afternoon handover: 13:45 – 14:15 (30 min overlap)
+- Afternoon → Night handover: 21:45 – 22:15
+- Night → Morning handover: 05:45 – 06:15
+- ⚠️ Outgoing shift must NOT leave until incoming supervisor confirms handover acceptance.
+
+4. OUTGOING SHIFT SUPERVISOR DUTIES (before handover)
+Step 1: Complete shift production log:
+  - Total output (units/metres/kg as applicable)
+  - Quality yield percentage
+  - Downtime events (planned and unplanned)
+  - OEE for each line
+Step 2: Update all active alarms and deviations in MES:
+  - Mark resolved items
+  - Add notes to open items
+  - Categorise: production, quality, safety, maintenance
+Step 3: Confirm personnel status:
+  - Record absentees
+  - Note any personnel incidents or near-misses
+  - Flag personnel requiring follow-up (medical, HR)
+Step 4: Document any process parameter changes:
+  - What was changed, why, by whom
+  - Whether change is temporary or permanent
+  - Approval reference if required
+Step 5: Check consumable/material levels:
+  - Slurry holding tank levels
+  - Foil roll remaining metres
+  - Packaging materials
+  - Spare parts used during shift
+
+5. INCOMING SHIFT SUPERVISOR DUTIES
+Step 1: Arrive 15 minutes before shift start for handover briefing.
+Step 2: Review the shift handover document (digital on MES or printed).
+Step 3: Walk the production floor with outgoing supervisor:
+  - Verify machine states match the report
+  - Check any flagged equipment
+  - Observe active process conditions
+Step 4: Ask clarifying questions. Do NOT assume — if unclear, ask.
+Step 5: Sign the handover acceptance on MES or log.
+Step 6: Brief your shift team within 15 minutes of shift start:
+  - Key issues from previous shift
+  - Production targets for this shift
+  - Any safety alerts or precautions
+  - Maintenance windows scheduled
+
+6. CRITICAL HANDOVER ITEMS (MUST be communicated)
+⚠️ These items require VERBAL communication, not just written log:
+  - Any safety incident or near-miss
+  - Equipment running in degraded mode
+  - Active quality holds or quarantined batches
+  - Pending maintenance actions
+  - Environmental excursions (temperature, humidity)
+  - Supply chain issues affecting production
+  - Regulatory or audit deadlines
+
+7. HANDOVER DOCUMENTATION
+The shift handover document must contain:
+  a) Shift summary (2-3 sentences)
+  b) Key performance metrics (output, yield, OEE)
+  c) Open issues / active alarms (categorised)
+  d) Resolved issues during shift
+  e) Pending actions for incoming shift (prioritised)
+  f) Material/consumable status
+  g) Personnel notes
+  h) Supervisor signatures (outgoing and incoming)
+
+8. ELECTRONIC HANDOVER (CLARA-assisted)
+When using Industrial CLARA for handover:
+  - Log events during shift via CLARA chat or handover panel
+  - At shift end, request "generate handover briefing"
+  - CLARA compiles logs + AI summary
+  - Review, edit if needed, and confirm
+  - Incoming supervisor reviews on kiosk or terminal
+
+9. REFERENCES
+- SOP-OP-001: Production Reporting Requirements
+- SOP-EHS-001: Emergency Evacuation Plan
+- SOP-QA-001: Quality Management System Overview

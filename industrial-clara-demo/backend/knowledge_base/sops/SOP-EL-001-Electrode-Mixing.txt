@@ -1,0 +1,66 @@
+SOP-EL-001: Electrode Mixing Process
+Version: 3.2 | Effective: 2026-01-15 | Area: Electrode – Mixing
+Classification: STANDARD OPERATING PROCEDURE
+Approved by: Process Engineering Lead
+
+1. PURPOSE
+This SOP defines the standard procedure for preparing electrode slurry (anode and cathode) in the mixing zone of the EV battery gigafactory.
+
+2. SCOPE
+Applies to all Line/Machine Operators and Shift Supervisors working in the Mixing area of Electrode Building (EAB).
+
+3. REQUIRED PPE
+- Chemical-resistant gloves (nitrile, minimum 8 mil)
+- Safety goggles with splash guard
+- Anti-static ESD smock
+- Dust mask (N95 or higher when handling NMP or dry powders)
+- Steel-toe safety boots with ESD soles
+
+4. PRE-START CHECKS
+Step 1: Verify the mixer (planetary mixer M-101 or M-102) is clean from previous batch. Check the cleaning log on the HMI.
+Step 2: Confirm raw materials are staged at the weigh station:
+  - Active material (NMC 811 for cathode / Graphite for anode)
+  - Binder solution (PVDF in NMP for cathode / CMC + SBR for anode)
+  - Conductive additive (Carbon Black Super P)
+  - Solvent (NMP for cathode / DI Water for anode)
+Step 3: Verify all materials are within expiry date. Scan barcode on MES terminal.
+Step 4: Check mixer temperature sensor reads ambient (18°C – 25°C). If outside range, notify supervisor.
+Step 5: Ensure ventilation system in mixing room is ON (green indicator on panel VNT-M01). ⚠️ DO NOT proceed if ventilation is off — NMP vapours are hazardous.
+
+5. MIXING PROCEDURE – CATHODE SLURRY
+Step 1: Load dry powder (NMC + Carbon Black) into mixer hopper using vacuum transfer. Target weight per recipe on MES.
+Step 2: Start low-speed dry mix at 20 RPM for 10 minutes. Monitor on HMI — no clumps should be visible on camera feed.
+Step 3: Add binder solution (PVDF/NMP) gradually over 5 minutes while mixer runs at 20 RPM.
+Step 4: Increase mixer speed to 40 RPM. Mix for 30 minutes.
+Step 5: Add remaining NMP solvent to reach target viscosity (2000–4000 mPa·s for cathode).
+Step 6: Run high-speed dispersion at 1500 RPM for 60 minutes.
+Step 7: Take viscosity sample using Brookfield viscometer at the sampling port. Record on MES.
+  - Target: 2000–4000 mPa·s at 25°C, spindle #4, 20 RPM
+  - If OUT OF SPEC: Add 50ml NMP increments, re-disperse 10 min, re-test. Max 3 corrections.
+Step 8: Transfer slurry to holding tank via diaphragm pump. Flush transfer line with 500ml NMP after transfer.
+
+6. MIXING PROCEDURE – ANODE SLURRY
+Step 1: Load graphite into mixer at 15 RPM.
+Step 2: Add CMC solution, mix at 30 RPM for 20 minutes.
+Step 3: Add SBR latex gradually at 30 RPM over 5 minutes. ⚠️ Do NOT exceed 40°C — SBR degrades above this temperature.
+Step 4: Mix at 40 RPM for 45 minutes.
+Step 5: Target viscosity: 1500–3000 mPa·s. Follow same QC process as cathode.
+Step 6: Transfer to holding tank. Flush line with DI water.
+
+7. POST-MIXING CLEANUP
+Step 1: Flush mixer with appropriate solvent (NMP for cathode line, DI water for anode).
+Step 2: Run clean cycle on HMI (Program: CLEAN-STANDARD, 15 min).
+Step 3: Log batch completion on MES including: batch ID, actual weights, viscosity result, any deviations.
+Step 4: Dispose of cleaning waste per waste management SOP (SOP-EHS-010).
+
+8. DEVIATION HANDLING
+- Viscosity out of range after 3 corrections → STOP. Tag batch as HOLD. Notify Shift Supervisor and QA.
+- Temperature excursion above 45°C → Emergency stop mixer. Allow cool-down. Log in deviation system.
+- Mixer seal leak → Immediate stop. Contain spill per SOP-EHS-005. Do NOT restart until maintenance clears.
+- Foreign material detected → Quarantine batch. Notify QA immediately.
+
+9. REFERENCES
+- SOP-EL-002: Electrode Coating Process
+- SOP-EHS-005: Spill Response Procedure
+- SOP-EHS-010: Waste Management
+- SOP-QA-003: In-Process Quality Checks

@@ -1,0 +1,29 @@
+# Industrial CLARA v1.0 – Requirements
+# Edge-first AI for manufacturing workforce intelligence
+
+# Core LLM
+openai>=1.0.0
+
+# LangGraph orchestration
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-openai>=0.2.0
+langchain-community>=0.3.0
+
+# RAG pipeline
+faiss-cpu>=1.7.4
+sentence-transformers>=2.2.0
+langchain-text-splitters>=0.3.0
+
+# Document processing
+pypdf>=3.0.0
+python-docx>=0.8.11
+
+# API
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+pydantic>=2.0.0
+
+# Utilities
+python-dotenv>=1.0.0
+rich>=13.0.0

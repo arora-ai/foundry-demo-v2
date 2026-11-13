@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Environment
+.env
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large binaries / indexes
+*.faiss
+**/public/v0.*/
+*.backup.glb
+**/forklift-original.glb
+**/textures/machines/downloads/
+.playwright-cli/
+
+# Scratch script with a hardcoded API key - never commit
+mycode.py
+
+# Logs
+*.log

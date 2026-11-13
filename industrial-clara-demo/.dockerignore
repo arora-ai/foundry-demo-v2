@@ -1,0 +1,37 @@
+# Rebuilt inside the image – and the packer cannot read files locked by a
+# running dev server (esbuild, uvicorn), so these must stay out of the context.
+# No trailing slashes: the ACR source packer does not match them reliably.
+frontend/node_modules
+frontend/dist
+frontend/coverage
+frontend/test-results
+frontend/playwright-report
+frontend/.playwright-cli
+frontend/docs
+frontend/e2e
+backend/venv
+**/node_modules
+**/venv
+**/dist
+**/build
+**/coverage
+**/__pycache__
+**/*.py[cod]
+
+# Local-only artefacts
+**/.env
+**/.env.*
+**/*.log
+**/.pytest_cache
+**/.vscode
+**/.idea
+**/.git
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
+
+# Docs and scripts not needed at runtime
+*.md
+setup.ps1
+start.ps1
+deploy.ps1

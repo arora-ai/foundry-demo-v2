@@ -1,0 +1,79 @@
+SOP-EHS-005: Chemical Spill Response Procedure
+Version: 4.1 | Effective: 2025-11-01 | Area: ALL – EHS
+Classification: SAFETY CRITICAL PROCEDURE
+Approved by: EHS Director
+
+1. PURPOSE
+Defines the immediate response procedure for chemical spills in the gigafactory, with special focus on NMP (N-Methyl-2-pyrrolidone) and electrolyte solvents.
+
+2. SCOPE
+Mandatory for ALL personnel. Must be read and acknowledged annually.
+
+3. SPILL CLASSIFICATION
+
+Small Spill (< 1 litre):
+  - Containable by operator with spill kit
+  - No evacuation required
+  - Report to supervisor within 15 minutes
+
+Medium Spill (1–20 litres):
+  - Requires trained spill response team
+  - Immediate area evacuation (10m radius)
+  - Report to EHS within 5 minutes
+
+Large Spill (> 20 litres):
+  - Emergency response team activation
+  - Zone evacuation per emergency plan
+  - Report to EHS IMMEDIATELY
+  - Regulatory reporting may be required
+
+4. IMMEDIATE ACTIONS (ALL SPILL SIZES)
+⚠️ PRIORITY 1: PROTECT YOURSELF AND OTHERS
+Step 1: Stop the source of the spill if safe to do so (close valve, upright container).
+Step 2: Alert nearby personnel. Use PA system if large spill: "CHEMICAL SPILL IN [ZONE]. EVACUATE IMMEDIATELY."
+Step 3: Don appropriate PPE BEFORE approaching spill:
+  - NMP: Chemical gloves + goggles + face shield + vapour respirator
+  - Electrolyte (LiPF6): Full chemical suit + SCBA if enclosed area
+  - Unknown chemical: Treat as worst case — full PPE + SCBA
+Step 4: Contain the spill using absorbent booms from nearest spill station (yellow cabinet, every 50m).
+Step 5: Do NOT wash spill into drains. Block drain covers with drain seals from spill kit.
+
+5. NMP SPILL SPECIFICS
+- NMP is absorbed through skin. Any skin contact → wash with soap and water for 15 min.
+- NMP vapour exposure → move to fresh air. If symptoms persist (headache, nausea), seek medical attention.
+- Absorption: Use polypropylene absorbent pads (blue lid bin). Do NOT use cellulose (paper towels).
+- Disposal: All contaminated absorbents go in RED hazardous waste drum. Label with: DATE, CONTENTS (NMP), QUANTITY.
+- Ventilation: Ensure local exhaust ventilation is running. If not available, open bay doors.
+
+6. ELECTROLYTE SPILL SPECIFICS
+⚠️ ELECTROLYTE CONTAINS HF PRECURSOR (LiPF6). EXTREME CAUTION.
+- LiPF6 decomposes in moisture to produce HF (hydrofluoric acid).
+- ANY electrolyte spill in humid conditions → treat as HF exposure risk.
+- Use ONLY chemically compatible absorbents (vermiculite or specialist HF pads).
+- Do NOT use water to clean electrolyte spills.
+- All personnel in spill area must be checked by medical, even if asymptomatic.
+
+7. POST-SPILL ACTIONS
+Step 1: Photograph spill area before and after cleanup.
+Step 2: Complete Spill Incident Report on EHS portal within 2 hours.
+Step 3: Replenish spill kit contents immediately after use.
+Step 4: Decontaminate the area per chemical-specific SDS instructions.
+Step 5: Debrief incident with shift team. Update risk assessment if new hazard identified.
+
+8. SPILL STATION LOCATIONS
+- Every production zone entrance/exit
+- Adjacent to all chemical storage areas
+- Inside each mixing room (2 kits per room)
+- Loading bay (3 kits)
+- Electrolyte filling station (dedicated HF-rated kit)
+
+9. TRAINING REQUIREMENTS
+- All operators: General spill awareness — annual refresher
+- Spill response team: Hands-on drill — quarterly
+- Shift supervisors: Incident command training — semi-annual
+
+10. REFERENCES
+- SOP-EHS-001: Emergency Evacuation Plan
+- SOP-EHS-010: Waste Management
+- SOP-EHS-012: PPE Selection Guide
+- Material Safety Data Sheets: Available on EHS portal and kiosk terminals
